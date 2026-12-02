@@ -1,0 +1,14 @@
+{
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "cargo": {
+          "features": "all",
+          // Build into target/rust-analyzer so rust-analyzer's feature set ("all")
+          // never invalidates the cargo-leptos build cache in target/.
+          "targetDir": true
+        }
+      }
+    }
+  }
+}

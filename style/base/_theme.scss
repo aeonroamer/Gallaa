@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #fcfcfe;
+  --side: #f5f3fc;
+  --header: rgba(255, 255, 255, 0.86);
+  --sheet: #ffffff;
+  --sunken: #f3f2f7;
+  --ink: #16141d;
+  --muted: #5d596a;
+  --faint: #8a8697;
+  --line: rgba(22, 20, 29, 0.08);
+  --line-strong: rgba(22, 20, 29, 0.16);
+  --field: #ffffff;
+
+  --accent: #6a3ee6;
+  --accent-hover: #5a2fd4;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(106, 62, 230, 0.1);
+  --accent-wash: rgba(106, 62, 230, 0.05);
+
+  --ok-ink: #1d7449;
+  --ok-bg: rgba(46, 160, 100, 0.12);
+  --warn-ink: #855704;
+  --warn-bg: rgba(230, 160, 40, 0.16);
+  --danger-ink: #b02340;
+  --danger-bg: rgba(220, 60, 90, 0.11);
+
+  --shadow-sm: 0 1px 2px rgba(48, 24, 110, 0.05), 0 1px 1px rgba(48, 24, 110, 0.03);
+  --shadow-md: 0 8px 24px -8px rgba(48, 24, 110, 0.14), 0 2px 6px rgba(48, 24, 110, 0.05);
+  --shadow-lift: 0 18px 40px -12px rgba(106, 62, 230, 0.28), 0 4px 10px rgba(106, 62, 230, 0.08);
+  --shadow-pop: 0 16px 40px -8px rgba(48, 24, 110, 0.2), 0 2px 6px rgba(48, 24, 110, 0.08);
+  --grad: linear-gradient(135deg, #c79bff, #8b5cf6 55%, #5b2bd1);
+  --grad-accent: linear-gradient(135deg, #8f63ff 0%, #6a3ee6 50%, #5326cf 100%);
+  --grad-text: linear-gradient(100deg, #7b4dff 0%, #b06bff 45%, #ff7ac6 100%);
+  --glow: 0 10px 30px -10px rgba(106, 62, 230, 0.65);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-icon: 22%;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-display: clamp(36px, 5vw, 56px);
+
+  --max: 1120px;
+  --sans: "Geist", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fast: 140ms;
+  --slow: 600ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0b10;
+    --side: #110f17;
+    --header: rgba(12, 11, 16, 0.82);
+    --sheet: #15131c;
+    --sunken: #1c1a25;
+    --ink: #f2f0f8;
+    --muted: #aaa5bb;
+    --faint: #767189;
+    --line: rgba(255, 255, 255, 0.07);
+    --line-strong: rgba(255, 255, 255, 0.13);
+    --field: #15131c;
+
+    --accent: #a98bfa;
+    --accent-hover: #bba3fb;
+    --accent-ink: #111015;
+    --accent-soft: rgba(169, 139, 250, 0.16);
+    --accent-wash: rgba(169, 139, 250, 0.07);
+
+    --ok-ink: #8fe3b8;
+    --ok-bg: rgba(70, 200, 140, 0.14);
+    --warn-ink: #ffd48a;
+    --warn-bg: rgba(255, 190, 90, 0.14);
+    --danger-ink: #ffb3c4;
+    --danger-bg: rgba(255, 95, 130, 0.14);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lift: 0 20px 44px -14px rgba(140, 100, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.5);
+    --shadow-pop: 0 18px 44px -8px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --grad-accent: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 55%, #7042e8 100%);
+    --grad-text: linear-gradient(100deg, #b79bff 0%, #d39bff 45%, #ff9ad5 100%);
+    --glow: 0 10px 34px -10px rgba(167, 139, 250, 0.6);
+  }
+}

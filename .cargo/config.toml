@@ -1,0 +1,4 @@
+# Use LLVM's lld (ships with rustup) instead of MSVC link.exe — much faster linking
+# for the server binary, build scripts and proc-macros.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"

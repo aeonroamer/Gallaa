@@ -1,0 +1,491 @@
+// Galla: landing page. Built on the tokens in _theme.scss.
+// The hero uses .hero on purpose: _motion.scss gives its children one
+// staggered rise on page load. Other sections avoid the scroll-reveal
+// class names (.band, .block, .step, .card, ...), so nothing else animates
+// on its own.
+
+.land {
+  --in: var(--ok-ink);
+  --in-bg: var(--ok-bg);
+  --out: var(--danger-ink);
+  --out-bg: var(--danger-bg);
+
+  width: min(100% - 2 * var(--space-5), var(--max));
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+
+  .is-in {
+    --dir: var(--in);
+    --dir-bg: var(--in-bg);
+  }
+
+  .is-out {
+    --dir: var(--out);
+    --dir-bg: var(--out-bg);
+  }
+}
+
+// ---------- top bar ----------
+
+.land__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-5);
+}
+
+.land__brand {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.land__login {
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--fast) var(--ease);
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+// ---------- shared type and buttons ----------
+
+.land__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: var(--text-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.land__lead {
+  max-width: 52ch;
+  margin: var(--space-5) 0 0;
+  color: var(--muted);
+  font-size: var(--text-lg);
+}
+
+.land__h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-2xl);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+
+  @media (min-width: 720px) {
+    font-size: 34px;
+  }
+}
+
+.land__section p {
+  max-width: 56ch;
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+}
+
+.land__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.land__cta {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  background: var(--grad-accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    box-shadow var(--fast) var(--ease),
+    translate var(--fast) var(--ease);
+
+  &:hover {
+    box-shadow: var(--glow);
+    translate: 0 -1px;
+  }
+
+  &:active {
+    translate: 0 0;
+  }
+}
+
+.land__link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ---------- hero ----------
+
+.land__hero {
+  display: grid;
+  gap: 0 var(--space-8);
+  padding-block: var(--space-7) var(--space-9);
+
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+
+    > :not(.drawer) {
+      grid-column: 1;
+    }
+
+    .drawer {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+  }
+}
+
+// ---------- the galla well (shared look) ----------
+
+.drawer,
+.well {
+  position: relative;
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--sunken);
+  box-shadow:
+    inset 0 2px 8px rgba(22, 20, 29, 0.07),
+    inset 0 -1px 0 var(--line);
+
+  // The drawer pull handle
+  &::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line-strong);
+    translate: -50% 0;
+  }
+}
+
+// ---------- live drawer demo ----------
+
+.drawer {
+  margin-top: var(--space-7);
+  padding-inline: var(--space-6);
+
+  @media (min-width: 960px) {
+    margin-top: 0;
+  }
+}
+
+.drawer__label {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.drawer__amount {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.18em;
+  margin: 0;
+  font-size: clamp(44px, 7vw, 64px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  animation: drawer-roll 460ms var(--spring) both;
+}
+
+.drawer__rs {
+  margin-top: 0.14em;
+  color: var(--muted);
+  font-size: 0.3em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.drawer__from {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.drawer__lines {
+  display: grid;
+  gap: var(--space-2);
+  min-height: calc(3 * 58px + 2 * var(--space-2));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 58px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  box-shadow: var(--shadow-sm);
+  animation:
+    line-drop 560ms var(--spring) both,
+    line-flash 1.6s var(--ease) both;
+}
+
+.drawer__what {
+  display: grid;
+  min-width: 0;
+}
+
+.drawer__name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.drawer__note {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawer__money {
+  flex: none;
+  color: var(--dir);
+  font-weight: 650;
+}
+
+@keyframes drawer-roll {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+    filter: blur(6px);
+  }
+}
+
+@keyframes line-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+    scale: 0.97;
+  }
+}
+
+@keyframes line-flash {
+  from {
+    border-color: var(--dir);
+    background: color-mix(in srgb, var(--dir-bg) 100%, var(--sheet));
+  }
+}
+
+// ---------- sections ----------
+
+.land__section {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--line);
+
+  @media (min-width: 960px) {
+    padding-block: var(--space-9);
+  }
+}
+
+// How a day goes
+
+.daysteps {
+  display: grid;
+  gap: var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: daystep;
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.daystep {
+  counter-increment: daystep;
+
+  &::before {
+    content: counter(daystep);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: var(--space-4);
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.daystep__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 650;
+}
+
+// Feature rows: text and a small mock side by side
+
+.feature {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.feature--flip .feature__text {
+  @media (min-width: 960px) {
+    order: 2;
+  }
+}
+
+// ---------- mocks ----------
+
+.mock-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mock-list__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.mock-list__name {
+  font-weight: 600;
+}
+
+.mock-list__hint {
+  color: var(--faint);
+  font-size: var(--text-sm);
+}
+
+.mock-list__amount {
+  margin-left: auto;
+  color: var(--dir, var(--ink));
+  font-weight: 650;
+}
+
+.mock-sum {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--line-strong);
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.mock-sum__result {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--dir-bg);
+
+  dt,
+  dd {
+    color: var(--dir);
+    font-weight: 650;
+  }
+}
+
+.mock-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-2);
+    text-align: right;
+  }
+
+  thead th {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  tbody th {
+    font-weight: 600;
+    text-align: left;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+
+  td {
+    font-weight: 600;
+  }
+
+  .is-in {
+    color: var(--dir);
+  }
+}
+
+// ---------- closing call to action ----------
+
+.land__end {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+
+  p {
+    margin-bottom: var(--space-6);
+  }
+}
+
+.land__foot {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: var(--text-sm);
+}

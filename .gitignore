@@ -1,0 +1,122 @@
+# =============================================================================
+#  galaa — Leptos (SSR + hydrate) / Axum / SurrealDB
+# =============================================================================
+# Cargo.lock is intentionally TRACKED: this is an application, so pinned
+# dependency versions keep builds reproducible (and avoid surprise rebuilds).
+
+# -----------------------------------------------------------------------------
+# Rust / Cargo build output
+# -----------------------------------------------------------------------------
+/target/
+debug/
+**/*.rs.bk
+# rustc incremental / profiling leftovers
+*.profraw
+*.profdata
+# MSVC debug info (Windows)
+*.pdb
+# cargo-mutants / cargo-llvm-cov output
+mutants.out*/
+/coverage/
+lcov.info
+
+# -----------------------------------------------------------------------------
+# cargo-leptos / WASM output
+# (site-root = target/site is already under /target, these are safety nets)
+# -----------------------------------------------------------------------------
+/pkg/
+/site/
+*.wasm
+!public/**/*.wasm
+
+# -----------------------------------------------------------------------------
+# Secrets & environment — NEVER commit
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials*.json
+
+# -----------------------------------------------------------------------------
+# SurrealDB local data (surreal start file:/rocksdb:/surrealkv:)
+# -----------------------------------------------------------------------------
+*.db
+*.db-*
+/data/
+/surreal_data/
+*.surrealkv/
+*.rocksdb/
+
+# -----------------------------------------------------------------------------
+# end2end (Playwright / Node)
+# -----------------------------------------------------------------------------
+node_modules/
+/end2end/test-results/
+/end2end/playwright-report/
+/end2end/blob-report/
+/end2end/playwright/.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# -----------------------------------------------------------------------------
+# Sass / CSS tooling caches
+# -----------------------------------------------------------------------------
+.sass-cache/
+*.css.map
+
+# -----------------------------------------------------------------------------
+# Logs & temp files
+# -----------------------------------------------------------------------------
+*.log
+logs/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# -----------------------------------------------------------------------------
+# Editors / IDEs
+# (.zed/settings.json and .cargo/config.toml are project config — tracked)
+# -----------------------------------------------------------------------------
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.fleet/
+*.sublime-workspace
+.history/
+
+# Claude Code local-only settings
+.claude/settings.local.json
+
+# -----------------------------------------------------------------------------
+# OS junk
+# -----------------------------------------------------------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+# Linux
+.directory
+.Trash-*

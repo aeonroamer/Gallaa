@@ -1,0 +1,115 @@
+@view-transition {
+  navigation: auto;
+}
+
+.header {
+  view-transition-name: site-header;
+}
+
+.console__side {
+  view-transition-name: console-side;
+}
+
+.side-nav__link.is-active {
+  view-transition-name: side-active;
+}
+
+.tabs__link.is-active {
+  view-transition-name: tab-active;
+}
+
+::view-transition-old(root) {
+  animation: page-out 180ms var(--ease) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 320ms var(--ease) both;
+}
+
+::view-transition-group(side-active),
+::view-transition-group(tab-active) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--spring);
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+    scale: 0.98;
+  }
+}
+
+.hero > * {
+  animation: rise 700ms var(--ease) both;
+}
+
+.hero > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.hero > :nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.hero > :nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.hero > :nth-child(5) {
+  animation-delay: 320ms;
+}
+
+@supports (animation-timeline: view()) {
+  .band,
+  .block,
+  .card,
+  .step,
+  .app,
+  .highlight,
+  .plan,
+  .stat,
+  .settings,
+  .panel,
+  .bento__tile,
+  .empty-state {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
